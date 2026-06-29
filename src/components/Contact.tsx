@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Mail, MapPin, Send, CheckCircle2, Loader2, PhoneCallIcon } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Loader2, PhoneCallIcon, XCircle } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterIcon, KaggleIcon } from '@/components/SocialIcons';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
@@ -64,10 +64,20 @@ export default function Contact() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus('loading');
-    await new Promise((r) => setTimeout(r, 1600));
-    setStatus('success');
-    setForm({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setStatus('idle'), 4000);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error('Failed');
+      setStatus('success');
+      setForm({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setStatus('idle'), 4000);
+    } catch {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   }
 
   return (
@@ -212,16 +222,20 @@ export default function Contact() {
                 className={`flex items-center justify-center gap-2.5 py-3 px-6 rounded-xl font-semibold text-sm transition-all ${
                   status === 'success'
                     ? 'bg-green-500 text-white'
+                    : status === 'error'
+                    ? 'bg-red-500 text-white'
                     : 'bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-200'
                 } disabled:opacity-70 disabled:cursor-not-allowed`}
                 aria-live="polite"
               >
                 {status === 'loading' && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                 {status === 'success' && <CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
+                {status === 'error'   && <XCircle className="w-4 h-4" aria-hidden="true" />}
                 {status === 'idle'    && <Send className="w-4 h-4" aria-hidden="true" />}
                 {status === 'idle'    && 'Send Message'}
                 {status === 'loading' && 'Sending…'}
                 {status === 'success' && 'Message Sent!'}
+                {status === 'error'   && 'Failed — Try Again'}
               </motion.button>
             </form>
           </motion.div>
