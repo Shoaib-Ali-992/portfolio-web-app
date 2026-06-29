@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F5F5F5;
+  color: #1e293b;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #DFF1F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #BBD5DA;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Grid Background Pattern — dot grid */
+.grid-bg {
+  background-image: radial-gradient(circle, rgba(187, 213, 218, 0.75) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+}
+
+/* Card Glow on Hover */
+.card-glow:hover {
+  box-shadow: 0 0 0 1px #BBD5DA, 0 8px 40px rgba(187, 213, 218, 0.45);
+}
+
+/* Marquee scroll */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Rotating ring animation */
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+.ring-spin {
+  animation: ring-spin 5s linear infinite;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(187, 213, 218, 0.5);
+  color: #1e293b;
+}
+
+/* ── Footer social icon orbs (SocialConnect style) ── */
+.footer-social-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.fsi-orb {
+  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(187, 213, 218, 0.6);
+  transition: all 0.3s ease;
+  color: #475569;
+}
+
+.fsi-label {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.75;
+  transition: all 0.3s ease;
+}
+
+.footer-social-icon:hover .fsi-orb {
+  transform: translateY(-10px) scale(1.1);
+}
+
+.footer-social-icon:hover .fsi-label {
+  opacity: 1;
+  transform: translateY(4px);
+}
+
+.footer-social-icon:hover svg {
+  animation: fsi-shake 0.5s;
+}
+
+@keyframes fsi-shake {
+  0%,  100% { transform: translateX(0)    rotate(0);    }
+  20%        { transform: translateX(-4px) rotate(-5deg); }
+  40%        { transform: translateX( 4px) rotate( 5deg); }
+  60%        { transform: translateX(-4px) rotate(-5deg); }
+  80%        { transform: translateX( 4px) rotate( 5deg); }
+}
+
+/* Per-platform hover colors */
+.fsi-github:hover    .fsi-orb { background: #24292e; box-shadow: 0 0 24px rgba(36,41,46,0.45);    color: #fff; }
+.fsi-linkedin:hover  .fsi-orb { background: #0077b5; box-shadow: 0 0 24px rgba(0,119,181,0.45);   color: #fff; }
+.fsi-twitter:hover   .fsi-orb { background: #1da1f2; box-shadow: 0 0 24px rgba(29,161,242,0.45);  color: #fff; }
+.fsi-kaggle:hover    .fsi-orb { background: #20beff; box-shadow: 0 0 24px rgba(32,190,255,0.45);  color: #fff; }
+.fsi-whatsapp:hover  .fsi-orb { background: #25d366; box-shadow: 0 0 24px rgba(37,211,102,0.45);  color: #fff; }
+.fsi-email:hover     .fsi-orb { background: #2563eb; box-shadow: 0 0 24px rgba(37,99,235,0.45);   color: #fff; }
